@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+build/
+dist/
+*.spec
+*.log
+*.pyc
+positions.json
+scale.json
+*.flag
+*.tmp
