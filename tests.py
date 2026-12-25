@@ -30,6 +30,38 @@ class Tests(unittest.TestCase):
         panel.model = lambda addr, scene: (b"PNL_MAPGEN_12x10", 0, 11, 1)
         self.assertEqual(panel.root((1,), "MAPGEN_6x5")[0], 2)
 
+    def test_refresh_fonts(self):
+        import struct
+
+        panel = Panels.__new__(Panels)
+        panel.fonts_count_addr = 0x1000
+        panel.fonts_addr = 0x1008
+        panel.nui_scale_addr = 0x2000
+        panel.nui_dirty_addr = 0x2004
+        mem = {
+            (0x1000, 4): struct.pack("<i", 3),
+            (0x1008, 8): struct.pack("<Q", 0x3000),
+            (0x3000, 24): struct.pack("<3Q", 0x4000, 0x4100, 0x4200),
+            (0x4040, 8): struct.pack("<Q", 0x5000),
+            (0x4140, 8): struct.pack("<Q", 0x5100),
+            (0x4240, 8): struct.pack("<Q", 0x5200),
+            (0x5068, 2): b"\x01\x00",  # TTF, clean -> should mark dirty
+            (0x5168, 2): b"\x00\x00",  # bitmap -> should skip
+            (0x5268, 2): b"\x01\x01",  # TTF, already dirty -> should skip
+        }
+        writes = []
+        panel.read = lambda addr, length: mem.get((addr, length), b"")
+        panel.write = lambda addr, data: writes.append((addr, data))
+        self.assertEqual(panel.refresh_fonts(1.3), 1)
+        self.assertEqual(
+            writes,
+            [
+                (0x5069, b"\x01"),
+                (0x2000, struct.pack("<f", 1.3)),
+                (0x2004, b"\x01"),
+            ],
+        )
+
 
 from zoom_ui import Zoom, limit
 

@@ -94,6 +94,10 @@ class Panels:
         self.scene = struct.pack("<Q", base.value + 0xD8DD30)
         self.zoom = Zoom(config.parent)
         self.scale_addr = base.value + 0x13016A4
+        self.fonts_addr = base.value + 0x140B2F8
+        self.fonts_count_addr = base.value + 0x140B300
+        self.nui_dirty_addr = base.value + 0x12996E0
+        self.nui_scale_addr = base.value + 0x12996E4
         self.moved = {}
         self.sheet_offsets = {}
         self.config = config
@@ -240,6 +244,39 @@ class Panels:
             if not K.WriteProcessMemory(self.handle, ptr(node + 168), raw, 8, None):
                 raise c.WinError()
 
+    def write(self, address, data):
+        if not K.WriteProcessMemory(self.handle, ptr(address), data, len(data), None):
+            raise c.WinError()
+
+    def refresh_fonts(self, target):
+        raw = self.read(self.fonts_count_addr, 4)
+        if not raw:
+            return 0
+        count = struct.unpack("<i", raw)[0]
+        if not 0 < count <= 65536:
+            return 0
+        array = self.pointer(self.fonts_addr)
+        if not array:
+            return 0
+        entries = self.read(array, count * 8)
+        if len(entries) != count * 8:
+            return 0
+        refreshed = 0
+        for (font,) in struct.iter_unpack("<Q", entries):
+            if not font:
+                continue
+            info = self.pointer(font + 0x40)
+            if not info:
+                continue
+            flags = self.read(info + 0x68, 2)
+            if len(flags) == 2 and flags[0] == 1 and flags[1] == 0:
+                self.write(info + 0x69, b"\x01")
+                refreshed += 1
+        self.write(self.nui_scale_addr, struct.pack("<f", target))
+        self.write(self.nui_dirty_addr, b"\x01")
+        logging.info("Refreshed %d TTF fonts for scale %.1fx", refreshed, target)
+        return refreshed
+
     def scale(self, size, blocked):
         raw = self.read(self.scale_addr, 4)
         if not raw:
@@ -251,10 +288,8 @@ class Panels:
         if saved:
             U.MessageBeep(0x40)
         if abs(live - target) > 0.0005 and 1 <= target <= 1.8:
-            if not K.WriteProcessMemory(
-                self.handle, ptr(self.scale_addr), struct.pack("<f", target), 4, None
-            ):
-                raise c.WinError()
+            self.write(self.scale_addr, struct.pack("<f", target))
+            self.refresh_fonts(target)
         return round(target, 2)
 
     def sheet_clip(self, addr, state, pixels):
