@@ -12,7 +12,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 NAME = "NWNMovablePanels"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def main():
@@ -47,6 +47,7 @@ def main():
         app = stage / NAME
         for item in ("Enable.cmd", "Disable.cmd", "autostart.ps1", "README.md"):
             shutil.copyfile(ROOT / item, app / item)
+        shutil.copytree(ROOT / "docs" / "screenshots", app / "docs" / "screenshots")
         notices = app / "licenses"
         notices.mkdir()
         shutil.copyfile(Path(sys.base_prefix) / "LICENSE.txt", notices / "Python.txt")

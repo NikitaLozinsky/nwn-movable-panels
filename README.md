@@ -6,7 +6,7 @@
   <i>Neverwinter Nights: Enhanced Edition · Steam · Windows x64</i>
 </p>
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-B38B52?style=flat-square">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-B38B52?style=flat-square">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2373B4?style=flat-square">
   <img alt="Single-player" src="https://img.shields.io/badge/NWN%3AEE-single--player-3F826B?style=flat-square">
 </p>
@@ -18,11 +18,13 @@
 
 On an ultrawide monitor, reading a conversation in the far corner can mean looking away from the action. Drag the speaker’s name toward the middle of the screen. The next conversation opens where you left it.
 
+**New in 1.1.0** — When you change the UI scale during play, the helper asks the game to redraw TrueType text at the new size and updates the NUI scale. Try 130% on a 3440×1440 display. This works with the original fonts. PostAntiqua is optional and distributed separately.
+
 **Compatibility** — Windows x64, single-player, Steam NWN:EE **89.8193.37-17** (build 20277208). The helper checks the SHA-256 of `nwmain.exe` before attaching. Other executables are unsupported. The release includes Python. No module edits or new campaign are required.
 
 ### Install
 
-1. Close NWN. Download [NWNMovablePanels-1.0.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/tag/v1.0.0) from GitHub Releases. GitHub’s automatic Source code downloads require a build.
+1. Close NWN. Download [NWNMovablePanels-1.1.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/download/v1.1.0/NWNMovablePanels-1.1.0-Windows-x64.zip) from GitHub Releases. GitHub’s automatic Source code downloads require a build.
 2. In Steam, open the game’s local files. Extract the entire archive into `mods` beside the game’s `bin` and `data` directories. Check that `mods\NWNMovablePanels\NWNMovablePanels.exe` and its `_internal` directory are together.
 3. Run `Enable.cmd` once. Launch the game normally from Steam or the original shortcut. For a single session without automatic startup, run `NWNMovablePanels.exe` directly instead.
 
@@ -66,11 +68,13 @@ NikitaLozinsky · Unofficial community mod · [Русский](#русский) 
 
 На широком экране окно разговора оказывается далеко от персонажей. Потяни за имя собеседника и поставь окно там, где удобно читать. Следующий разговор откроется на том же месте.
 
+**Новое в 1.1.0** — При изменении масштаба во время игры мод обновляет масштаб NUI и просит игру перерисовать текст TrueType в новом размере. Для 3440×1440 попробуй 130%. Функция работает со стандартными шрифтами. PostAntiqua можно установить отдельно.
+
 **Совместимость** — одиночная игра, Windows x64, Steam NWN:EE **89.8193.37-17** (сборка 20277208). Перед подключением программа сверяет SHA-256 файла `nwmain.exe`. Другие сборки не поддерживаются. Python входит в архив. Начинать кампанию заново не нужно.
 
 ### Установка
 
-1. Закрой игру. Скачай [NWNMovablePanels-1.0.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/tag/v1.0.0) из GitHub Releases. Архивы Source code требуют сборки.
+1. Закрой игру. Скачай [NWNMovablePanels-1.1.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/download/v1.1.0/NWNMovablePanels-1.1.0-Windows-x64.zip) из GitHub Releases. Архивы Source code требуют сборки.
 2. Открой локальные файлы игры через Steam. Распакуй архив целиком в папку `mods` рядом с `bin` и `data`. Проверь, что файл `mods\NWNMovablePanels\NWNMovablePanels.exe` и каталог `_internal` лежат рядом.
 3. Один раз запусти `Enable.cmd`. Теперь можно открывать игру через Steam или родной ярлык. Для разового запуска без автозагрузки открой `NWNMovablePanels.exe` напрямую.
 
@@ -112,9 +116,9 @@ NikitaLozinsky · Неофициальный мод · [English](#english) · [�
 
 ## Screenshots
 
-**130% · Russian UI · 3438×1438** — The wide preview above is scaled down. Open each panel below at its original size. Captured with local build 1.1.0, which refreshes TrueType fonts on zoom. The public 1.0.0 release may render text differently. Neither package includes PostAntiqua.
+**130% · Russian UI · 3438×1438** — The wide preview above is scaled down. Open each panel below at its original size. Captured with 1.1.0 and the optional PostAntiqua font override. The font is installed separately.
 
-**130% · Русский интерфейс · 3438×1438** — Общий вид вверху уменьшен. Нажми на снимок окна, чтобы открыть его в исходном размере. Снимки сделаны на локальной сборке 1.1.0, которая обновляет шрифты TrueType при смене масштаба. В опубликованной версии 1.0.0 чёткость может отличаться. PostAntiqua устанавливается отдельно.
+**130% · Русский интерфейс · 3438×1438** — Общий вид вверху уменьшен. Нажми на снимок окна, чтобы открыть его в исходном размере. Снимки сделаны с версией 1.1.0 и дополнительным шрифтом PostAntiqua. Шрифт устанавливается отдельно.
 
 | Inventory · Инвентарь | Shop · Магазин |
 | --- | --- |

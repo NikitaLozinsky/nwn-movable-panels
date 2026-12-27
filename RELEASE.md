@@ -1,8 +1,12 @@
-## NWN Movable Panels v1.0.0
+## NWN Movable Panels v1.1.0
 
-**Download / Скачать** — `NWNMovablePanels-1.0.0-Windows-x64.zip` · Windows x64 · Steam NWN:EE 89.8193.37-17 · Single-player
+**Download / Скачать** — `NWNMovablePanels-1.1.0-Windows-x64.zip` · Windows x64 · Steam NWN:EE 89.8193.37-17 · Single-player
 
 ### English
+
+**New in 1.1.0** — When you change the UI scale during play, the helper asks the game to redraw TrueType text at the new size and updates the NUI scale. Try 130% on a 3440×1440 display. This works with the original fonts. PostAntiqua is optional and distributed separately.
+
+To upgrade, close NWN, run the old Disable.cmd, wait for the helper to exit, replace the NWNMovablePanels folder and run Enable.cmd. Saved positions and scale are kept.
 
 Drag conversations, inventory, merchants, the map, journal and character sheet by their titles. Save positions per resolution and change the UI size while playing.
 
@@ -11,6 +15,10 @@ Extract the complete ZIP into the game’s `mods` folder. Run `NWNMovablePanels\
 Automatic startup adds a per-user Windows Startup shortcut. The helper modifies UI values in game memory and checks the executable version. Close NWN and run `Disable.cmd` before removing the mod. See the included README for details.
 
 ### Русский
+
+**Новое в 1.1.0** — При изменении масштаба во время игры мод обновляет масштаб NUI и просит игру перерисовать текст TrueType в новом размере. Для 3440×1440 попробуй 130%. Функция работает со стандартными шрифтами. PostAntiqua можно установить отдельно.
+
+Для обновления закрой NWN, запусти старый Disable.cmd и дождись завершения программы. Замени папку NWNMovablePanels и запусти Enable.cmd. Сохранённые позиции и масштаб останутся на месте.
 
 Перетаскивай за заголовок диалоги, инвентарь, магазин, карту, журнал и лист персонажа. Мод запоминает позиции для каждого разрешения и позволяет менять масштаб во время игры.
 
