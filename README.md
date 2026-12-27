@@ -12,6 +12,8 @@
 </p>
 <p align="center"><a href="#english">English</a> · <a href="#русский">Русский</a></p>
 
+[![Character sheet at 130% · Лист персонажа при 130%](docs/screenshots/ultrawide.png)](#screenshots)
+
 ## English
 
 On an ultrawide monitor, reading a conversation in the far corner can mean looking away from the action. Drag the speaker’s name toward the middle of the screen. The next conversation opens where you left it.
@@ -20,7 +22,7 @@ On an ultrawide monitor, reading a conversation in the far corner can mean looki
 
 ### Install
 
-1. Close NWN. Download **NWNMovablePanels-1.0.0-Windows-x64.zip** from GitHub Releases. GitHub’s automatic Source code downloads require a build.
+1. Close NWN. Download [NWNMovablePanels-1.0.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/tag/v1.0.0) from GitHub Releases. GitHub’s automatic Source code downloads require a build.
 2. In Steam, open the game’s local files. Extract the entire archive into `mods` beside the game’s `bin` and `data` directories. Check that `mods\NWNMovablePanels\NWNMovablePanels.exe` and its `_internal` directory are together.
 3. Run `Enable.cmd` once. Launch the game normally from Steam or the original shortcut. For a single session without automatic startup, run `NWNMovablePanels.exe` directly instead.
 
@@ -39,6 +41,14 @@ On an ultrawide monitor, reading a conversation in the far corner can mean looki
 Try **130%** for 3440×1440. The game scales text and controls together. The maximum depends on the window size. While the map is open, the helper temporarily uses 100% to align terrain, pins and buttons. Close the map to restore your selection. Keep the game’s own UI scale at 100% and use the shortcuts above.
 
 Positions are saved per resolution. A merchant’s window and the inventory beside it have separate positions. The journal and character sheet also support dragging. Other panels and custom UI replacements have limited testing.
+
+### Optional reading setup for 3440×1440
+
+1. With NWN closed, back up any existing `fnt_default_hr.ttf` in `Documents\Neverwinter Nights\override` and `scale.json` in `%LOCALAPPDATA%\NWN-Work\MovablePanels`. Note your current font and UI settings.
+2. Download [More readable font (PostAntiqua Roman)](https://www.nexusmods.com/neverwinter/mods/944) separately. Copy **only** `fnt_default_hr.ttf` into that override folder. Leave `fnt_maintext.ttf` untouched. The first font covers conversations and some other text fields. The second affects headings and menus. Replacing both hid the character’s surname in our test.
+3. Enable the high-resolution font (`ui.large-font = true`) and keep the game UI at 100%. With the helper active, press **Ctrl + 0**, then **Ctrl + Plus** three times and **Ctrl + Shift + 0** to save 130%. This setting scales the whole UI. The font override loads at game startup even if the helper is disabled.
+
+**Undo this setup** with NWN closed. Restore both files from backup. If either file was absent, remove only the corresponding file you added. Restore the previous game settings. Keep `positions.json` to retain window positions. [Screenshots and test version](#screenshots).
 
 ### How it runs and how to remove it
 
@@ -60,7 +70,7 @@ NikitaLozinsky · Unofficial community mod · [Русский](#русский) 
 
 ### Установка
 
-1. Закрой игру. Скачай **NWNMovablePanels-1.0.0-Windows-x64.zip** из GitHub Releases. Архивы Source code требуют сборки.
+1. Закрой игру. Скачай [NWNMovablePanels-1.0.0-Windows-x64.zip](https://github.com/NikitaLozinsky/nwn-movable-panels/releases/tag/v1.0.0) из GitHub Releases. Архивы Source code требуют сборки.
 2. Открой локальные файлы игры через Steam. Распакуй архив целиком в папку `mods` рядом с `bin` и `data`. Проверь, что файл `mods\NWNMovablePanels\NWNMovablePanels.exe` и каталог `_internal` лежат рядом.
 3. Один раз запусти `Enable.cmd`. Теперь можно открывать игру через Steam или родной ярлык. Для разового запуска без автозагрузки открой `NWNMovablePanels.exe` напрямую.
 
@@ -80,6 +90,14 @@ NikitaLozinsky · Unofficial community mod · [Русский](#русский) 
 
 Мод запоминает позиции для каждого разрешения. Окно торговца и инвентарь справа от него перемещаются независимо. Также проверены журнал и лист персонажа. Другие окна и совместимость со сторонними заменами интерфейса проверены частично.
 
+### Настройка для чтения при 3440×1440
+
+1. Закрой игру. Если в `Документы\Neverwinter Nights\override` уже есть `fnt_default_hr.ttf`, сохрани его копию. Так же сохрани `scale.json` из `%LOCALAPPDATA%\NWN-Work\MovablePanels`. Запиши исходные настройки шрифта и масштаба игры.
+2. Отдельно скачай [More readable font (PostAntiqua Roman)](https://www.nexusmods.com/neverwinter/mods/944). Скопируй в папку override **только** `fnt_default_hr.ttf`. Он меняет начертание в диалогах и части текстовых полей. Оставь `fnt_maintext.ttf` без изменений. Он влияет на меню и заголовки. При замене обоих файлов в заголовке листа персонажа пропадала фамилия.
+3. Включи шрифт высокого разрешения (`ui.large-font = true`) и оставь штатный масштаб 100%. Когда мод активен, нажми **Ctrl + 0**, трижды **Ctrl + плюс**, затем **Ctrl + Shift + 0**. Мод сохранит 130% для всего интерфейса. Игра загружает шрифт при запуске даже после отключения мода.
+
+**Откат настройки.** Закрой игру и верни оба файла из резервных копий. Если файла до установки не было, удали только добавленный файл. Верни прежние настройки игры. Сохрани `positions.json`, чтобы окна остались на своих местах. [Снимки и версия проверки](#screenshots).
+
 ### Автозагрузка, обновление и удаление
 
 `Enable.cmd` добавляет ярлык в автозагрузку текущего пользователя Windows. Фоновая программа раз в секунду проверяет, какое приложение активно. Когда открывается эта копия NWN, отдельный процесс читает и меняет параметры интерфейса в памяти игры. После выхода из игры он завершается. Фоновая программа остаётся ждать следующего запуска. Исполняемый файл игры и ярлык Steam остаются без изменений.
@@ -91,3 +109,17 @@ NikitaLozinsky · Unofficial community mod · [Русский](#русский) 
 Для сборки нужны Windows x64 и Python 3.13 x64. Запусти `build.cmd` из репозитория. Скрипт создаст виртуальное окружение, установит зависимости, выполнит тесты и положит ZIP, контрольную сумму и описание релиза в `dist`. Отдельно тесты запускаются командой `py -3.13 -B tests.py`. Игровой профиль для них не нужен.
 
 NikitaLozinsky · Неофициальный мод · [English](#english) · [Наверх](#top)
+
+## Screenshots
+
+**130% · Russian UI · 3438×1438** — The wide preview above is scaled down. Open each panel below at its original size. Captured with local build 1.1.0, which refreshes TrueType fonts on zoom. The public 1.0.0 release may render text differently. Neither package includes PostAntiqua.
+
+**130% · Русский интерфейс · 3438×1438** — Общий вид вверху уменьшен. Нажми на снимок окна, чтобы открыть его в исходном размере. Снимки сделаны на локальной сборке 1.1.0, которая обновляет шрифты TrueType при смене масштаба. В опубликованной версии 1.0.0 чёткость может отличаться. PostAntiqua устанавливается отдельно.
+
+| Inventory · Инвентарь | Shop · Магазин |
+| --- | --- |
+| [![Inventory](docs/screenshots/inventory.png)](docs/screenshots/inventory.png) | [![Shop](docs/screenshots/shop.png)](docs/screenshots/shop.png) |
+| **Item · Предмет** | **Spell · Заклинание** |
+| [![Potion](docs/screenshots/potion.png)](docs/screenshots/potion.png) | [![Magic Missile](docs/screenshots/spell.png)](docs/screenshots/spell.png) |
+
+[Back to top · Наверх](#top)
